@@ -1,0 +1,54 @@
+[
+  {
+    "name": "Abibitumi CRM Campaigns",
+    "slug": "crm",
+    "version": "0.14.0",
+    "date": "2026-09-14",
+    "category": "CRM & Marketing",
+    "summary": "A unified CRM and campaign platform with site profiles for Abibitumi, R2GH, and DOOR.",
+    "features": ["Shared CRM core", "Campaign automation", "Site profiles", "Parity dashboard", "REST API", "WordPress admin"],
+    "tags": ["CRM", "Campaigns", "Multi-site"],
+    "icon": "CRM",
+    "download": "https://github.com/Abibitumi-Ecosystem/abibitumi-crm-campaigns/releases/download/v0.14.0/abibitumi-crm-campaigns.zip",
+    "repository": "https://github.com/Abibitumi-Ecosystem/abibitumi-crm-campaigns"
+  },
+  {
+    "name": "Abibitumi Support AI",
+    "slug": "support",
+    "version": "0.6.0",
+    "date": "2026-08-28",
+    "category": "Support & Communication",
+    "summary": "AI-assisted support tooling designed for accountable, efficient WordPress service workflows.",
+    "features": ["AI-assisted support", "WordPress integration", "Service workflows", "Stable packaged release"],
+    "tags": ["AI", "Support", "Operations"],
+    "icon": "AI",
+    "download": "https://github.com/Abibitumi-Ecosystem/abibitumi-support-ai/releases/download/v0.6.0/abibitumi-support-ai-0.6.0.zip",
+    "repository": "https://github.com/Abibitumi-Ecosystem/abibitumi-support-ai"
+  },
+  {
+    "name": "Abibitumi Chat",
+    "slug": "chat",
+    "version": "1.1.2",
+    "date": "2026-08-28",
+    "category": "Support & Communication",
+    "summary": "Native community messaging and chat capabilities packaged for the Abibitumi WordPress ecosystem.",
+    "features": ["Real-time chat", "Community messaging", "WordPress-native UI", "Stable packaged release"],
+    "tags": ["Chat", "Messaging", "Community"],
+    "icon": "CH",
+    "download": "https://github.com/Abibitumi-Ecosystem/abibitumi-chat/releases/download/v1.1.2/abibitumi-chat-1.1.2.zip",
+    "repository": "https://github.com/Abibitumi-Ecosystem/abibitumi-chat"
+  },
+  {
+    "name": "BuddyBoss Google Photos Importer",
+    "slug": "community",
+    "version": "1.3.0",
+    "date": "2026-08-25",
+    "category": "Community Tools",
+    "summary": "Bring Google Photos into BuddyBoss community experiences through a focused WordPress workflow.",
+    "features": ["Google Photos import", "BuddyBoss integration", "Media workflow", "Stable packaged release"],
+    "tags": ["BuddyBoss", "Google Photos", "Media"],
+    "icon": "GP",
+    "download": "https://github.com/Abibitumi-Ecosystem/buddyboss-google-photos-importer/releases/download/v1.3.0/buddyboss-google-photos-importer-1.3.0.zip",
+    "repository": "https://github.com/Abibitumi-Ecosystem/buddyboss-google-photos-importer"
+  }
+]
