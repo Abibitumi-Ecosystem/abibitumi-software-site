@@ -2,6 +2,12 @@ const state={products:[],category:"All",query:"",sort:"featured"};
 const el=id=>document.getElementById(id);
 const esc=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
 
+function deliveryMarkup(product){
+  const action=AbibitumiReleasePolicy.releaseAction(product);
+  return action.url ? `<a class="download" href="${esc(action.url)}">${esc(action.label)}</a>`
+    : `<span class="access-status">${esc(action.label)}</span>`;
+}
+
 function card(product){
   return `<article class="product">
     <div class="product-top ${esc(product.slug)}"><span class="icon">${esc(product.icon)}</span><span class="badge">STABLE</span></div>
@@ -11,7 +17,7 @@ function card(product){
       <div class="tags">${product.tags.map(tag=>`<span>${esc(tag)}</span>`).join("")}</div>
       <div class="product-actions">
         <button data-details="${esc(product.slug)}">Details</button>
-        <a class="download" href="${esc(product.download)}">Download ZIP ↓</a>
+        ${deliveryMarkup(product)}
       </div>
     </div>
   </article>`;
@@ -35,13 +41,13 @@ function showDetails(slug){
   el("detailBody").innerHTML=`<span class="kicker">${esc(product.category)}</span><h2>${esc(product.name)}</h2><p>${esc(product.summary)}</p>
   <ul class="detail-list">${product.features.map(feature=>`<li>✓ ${esc(feature)}</li>`).join("")}</ul>
   <p><b>Version:</b> ${esc(product.version)} &nbsp; <b>Released:</b> ${esc(product.date)}</p>
-  <div class="product-actions"><a href="${esc(product.repository)}" target="_blank" rel="noopener">View source ↗</a><a class="download" href="${esc(product.download)}">Download ZIP ↓</a></div>`;
+  <div class="product-actions">${AbibitumiReleasePolicy.sourceLink(product)?`<a href="${esc(AbibitumiReleasePolicy.sourceLink(product))}" target="_blank" rel="noopener">View source ↗</a>`:""}${deliveryMarkup(product)}</div>`;
   el("details").showModal();
 }
 
 async function init(){
   try{
-    state.products=await fetch("catalog.json").then(response=>{if(!response.ok)throw new Error("Catalog unavailable");return response.json()});
+    state.products=await fetch("catalog.json").then(response=>{if(!response.ok)throw new Error("Catalog unavailable");return response.json()}).then(products=>products.filter(product=>product.releaseStatus==="stable"));
     const categories=["All",...new Set(state.products.map(product=>product.category))];
     el("filters").innerHTML=categories.map(category=>`<button class="filter ${category==="All"?"active":""}" data-category="${esc(category)}">${esc(category)}</button>`).join("");
     el("pluginCount").textContent=state.products.length;
