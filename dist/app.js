@@ -69,3 +69,22 @@ el("details").querySelector(".close").addEventListener("click",()=>el("details")
 el("details").addEventListener("click",event=>{if(event.target===el("details"))el("details").close()});
 el("year").textContent=new Date().getFullYear();
 init();
+
+/* Progressive decorative motion, no content hidden if JS fails. */
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('motion-enabled');
+  const observed = document.querySelectorAll('.manifesto,.catalog,.commerce,.standards');
+  const observer = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('entered');
+    observer.unobserve(e.target);
+  }), {threshold: .12});
+  observed.forEach(el => observer.observe(el));
+  document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', () => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    target.classList.remove('section-transition');
+    requestAnimationFrame(() => requestAnimationFrame(() => target.classList.add('section-transition')));
+  }));
+})();
