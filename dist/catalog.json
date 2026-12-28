@@ -20,8 +20,6 @@
       "Multi-site"
     ],
     "icon": "CRM",
-    "download": "https://github.com/Abibitumi-Ecosystem/abibitumi-crm-campaigns/releases/download/v0.14.0/abibitumi-crm-campaigns.zip",
-    "repository": "https://github.com/Abibitumi-Ecosystem/abibitumi-crm-campaigns",
     "releaseStatus": "stable",
     "delivery": {
       "status": "pending",
@@ -48,8 +46,6 @@
       "Operations"
     ],
     "icon": "AI",
-    "download": "https://github.com/Abibitumi-Ecosystem/abibitumi-support-ai/releases/download/v0.6.0/abibitumi-support-ai-0.6.0.zip",
-    "repository": "https://github.com/Abibitumi-Ecosystem/abibitumi-support-ai",
     "releaseStatus": "stable",
     "delivery": {
       "status": "pending",
@@ -76,8 +72,6 @@
       "Community"
     ],
     "icon": "CH",
-    "download": "https://github.com/Abibitumi-Ecosystem/abibitumi-chat/releases/download/v1.1.2/abibitumi-chat-1.1.2.zip",
-    "repository": "https://github.com/Abibitumi-Ecosystem/abibitumi-chat",
     "releaseStatus": "stable",
     "delivery": {
       "status": "pending",
@@ -104,8 +98,6 @@
       "Media"
     ],
     "icon": "GP",
-    "download": "https://github.com/Abibitumi-Ecosystem/buddyboss-google-photos-importer/releases/download/v1.3.0/buddyboss-google-photos-importer-1.3.0.zip",
-    "repository": "https://github.com/Abibitumi-Ecosystem/buddyboss-google-photos-importer",
     "releaseStatus": "stable",
     "delivery": {
       "status": "pending",

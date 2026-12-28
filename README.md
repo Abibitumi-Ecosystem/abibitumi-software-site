@@ -17,3 +17,7 @@ Before activating any CTA, validate the route in a non-production sandbox: unaut
 ## Local test
 
 Run `node tests/release-policy-smoke.js`. The synthetic policy checks do not make network requests, process payments or issue licenses. Validate the rendered staging site separately.
+
+## Public catalogue and first-party storefront interface (28 December 2026)
+
+The public catalogue was deployed from these assets after 12 gate checks plus rendered desktop/phone QA at 320, 390, 768 and 1440 px. The official corporate signature is used unchanged. Branded checkout and the future account/license dashboard are provided on the software site itself; neither collects payment or credentials until its server-authorized route is accepted. No commercial pricing, provider approval, license entitlement or private artifact access is implied by stable packaging. Private GitHub release/repository URLs are now omitted from the public catalog JSON, not merely hidden by the UI. The first-party licensing server, private manifest and payment credentials do not belong in this public repository. Keep this draft unmerged until the approved backend and distributable product terms are independently verified.
