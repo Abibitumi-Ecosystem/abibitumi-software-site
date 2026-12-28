@@ -8,12 +8,17 @@ function deliveryMarkup(product){
     : `<span class="access-status">${esc(action.label)}</span>`;
 }
 
+function money(minor){return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(minor/100);}
+function plannedPrice(product){const p=product.pricing;if(!p||p.status!=="planned"||p.currency!=="USD"||!Array.isArray(p.plans)||!p.plans.length)return "";return `<p class="planned-price"><strong>From US${esc(money(p.plans[0].amountMinor))}</strong> / year <span>Planned update &amp; support</span></p>`;}
+function planMarkup(product){const p=product.pricing;if(!p||p.status!=="planned"||p.currency!=="USD"||!Array.isArray(p.plans))return "";return `<section class="plan-options"><h3>Annual update &amp; support plans</h3><p class="license-note">${esc(p.license)}. ${esc(p.notice)}</p><div class="plan-grid">${p.plans.map(plan=>`<button type="button" class="plan" data-plan="${esc(plan.id)}"><span>${esc(plan.siteCount)} site${plan.siteCount===1?"":"s"}</span><strong>US${esc(money(plan.amountMinor))}</strong><small>Preview plan</small></button>`).join("")}</div><p class="fine">Planned annual fee, renewed manually. Purchase not open yet.</p></section>`;}
+function previewPlan(product,id){const plan=product.pricing?.plans.find(x=>x.id===id);if(!plan||plan.purchasable!==false)return;el("selectedPlan").textContent=product.name+" — "+plan.siteCount+" supported site"+(plan.siteCount===1?"":"s")+" — US"+money(plan.amountMinor)+"/year";el("selectedPlanDetail").textContent="Preview only. Official update and support term; manual renewal. No payment collected.";el("details").close();location.hash="checkout";}
 function card(product){
   return `<article class="product">
     <div class="product-top ${esc(product.slug)}"><span class="icon">${esc(product.icon)}</span><span class="badge">STABLE</span></div>
     <div class="product-body">
       <div class="meta">${esc(product.category)} · v${esc(product.version)}</div>
       <h3>${esc(product.name)}</h3><p>${esc(product.summary)}</p>
+      ${plannedPrice(product)}
       <div class="tags">${product.tags.map(tag=>`<span>${esc(tag)}</span>`).join("")}</div>
       <div class="product-actions">
         <button data-details="${esc(product.slug)}">Details</button>
@@ -41,7 +46,8 @@ function showDetails(slug){
   el("detailBody").innerHTML=`<span class="kicker">${esc(product.category)}</span><h2>${esc(product.name)}</h2><p>${esc(product.summary)}</p>
   <ul class="detail-list">${product.features.map(feature=>`<li>✓ ${esc(feature)}</li>`).join("")}</ul>
   <p><b>Version:</b> ${esc(product.version)} &nbsp; <b>Released:</b> ${esc(product.date)}</p>
-  <div class="product-actions">${AbibitumiReleasePolicy.sourceLink(product)?`<a href="${esc(AbibitumiReleasePolicy.sourceLink(product))}" target="_blank" rel="noopener">View source ↗</a>`:""}${deliveryMarkup(product)}</div>`;
+  ${planMarkup(product)}<div class="product-actions">${AbibitumiReleasePolicy.sourceLink(product)?`<a href="${esc(AbibitumiReleasePolicy.sourceLink(product))}" target="_blank" rel="noopener">View source ↗</a>`:""}${deliveryMarkup(product)}</div>`;
+  el("detailBody").querySelectorAll("[data-plan]").forEach(button=>button.addEventListener("click",()=>previewPlan(product,button.dataset.plan)));
   el("details").showModal();
 }
 

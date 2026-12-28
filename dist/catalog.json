@@ -25,7 +25,35 @@
       "status": "pending",
       "accessVerified": false
     },
-    "sourcePublic": false
+    "sourcePublic": false,
+    "pricing": {
+      "status": "planned",
+      "currency": "USD",
+      "term": "annual-manual",
+      "serviceScope": "official_updates_support",
+      "license": "GPL-2.0-or-later",
+      "notice": "GPL software; annual plan covers official updates and support, not the right to use, modify or redistribute your received GPL copy. Email delivery and hosting billed separately.",
+      "plans": [
+        {
+          "id": "abibitumi-crm-campaigns-support-annual-1",
+          "siteCount": 1,
+          "amountMinor": 9900,
+          "purchasable": false
+        },
+        {
+          "id": "abibitumi-crm-campaigns-support-annual-3",
+          "siteCount": 3,
+          "amountMinor": 17900,
+          "purchasable": false
+        },
+        {
+          "id": "abibitumi-crm-campaigns-support-annual-10",
+          "siteCount": 10,
+          "amountMinor": 29900,
+          "purchasable": false
+        }
+      ]
+    }
   },
   {
     "name": "Abibitumi Support AI",
@@ -51,7 +79,35 @@
       "status": "pending",
       "accessVerified": false
     },
-    "sourcePublic": false
+    "sourcePublic": false,
+    "pricing": {
+      "status": "planned",
+      "currency": "USD",
+      "term": "annual-manual",
+      "serviceScope": "official_updates_support",
+      "license": "Proprietary metadata; customer terms under review",
+      "notice": "Annual update and support plan. Commercial distribution and customer terms are under review. AI provider API usage and hosting are not included.",
+      "plans": [
+        {
+          "id": "abibitumi-support-ai-support-annual-1",
+          "siteCount": 1,
+          "amountMinor": 4900,
+          "purchasable": false
+        },
+        {
+          "id": "abibitumi-support-ai-support-annual-3",
+          "siteCount": 3,
+          "amountMinor": 8900,
+          "purchasable": false
+        },
+        {
+          "id": "abibitumi-support-ai-support-annual-10",
+          "siteCount": 10,
+          "amountMinor": 14900,
+          "purchasable": false
+        }
+      ]
+    }
   },
   {
     "name": "Abibitumi Chat",
@@ -77,7 +133,35 @@
       "status": "pending",
       "accessVerified": false
     },
-    "sourcePublic": false
+    "sourcePublic": false,
+    "pricing": {
+      "status": "planned",
+      "currency": "USD",
+      "term": "annual-manual",
+      "serviceScope": "official_updates_support",
+      "license": "GPL-2.0-or-later",
+      "notice": "Self-hosted GPL software with no mandatory monthly fee. Annual plan covers official updates and support only; AI provider costs and hosting are separate.",
+      "plans": [
+        {
+          "id": "abibitumi-chat-support-annual-1",
+          "siteCount": 1,
+          "amountMinor": 5900,
+          "purchasable": false
+        },
+        {
+          "id": "abibitumi-chat-support-annual-3",
+          "siteCount": 3,
+          "amountMinor": 10900,
+          "purchasable": false
+        },
+        {
+          "id": "abibitumi-chat-support-annual-10",
+          "siteCount": 10,
+          "amountMinor": 18900,
+          "purchasable": false
+        }
+      ]
+    }
   },
   {
     "name": "BuddyBoss Google Photos Importer",
@@ -103,6 +187,34 @@
       "status": "pending",
       "accessVerified": false
     },
-    "sourcePublic": false
+    "sourcePublic": false,
+    "pricing": {
+      "status": "planned",
+      "currency": "USD",
+      "term": "annual-manual",
+      "serviceScope": "official_updates_support",
+      "license": "GPLv2 or later (packaged readme; release notice audit pending)",
+      "notice": "Annual update and support plan for the importer. Google credentials and compatible BuddyBoss installation are required; neither is included. Received GPL copy remains usable.",
+      "plans": [
+        {
+          "id": "buddyboss-google-photos-importer-support-annual-1",
+          "siteCount": 1,
+          "amountMinor": 2900,
+          "purchasable": false
+        },
+        {
+          "id": "buddyboss-google-photos-importer-support-annual-3",
+          "siteCount": 3,
+          "amountMinor": 5900,
+          "purchasable": false
+        },
+        {
+          "id": "buddyboss-google-photos-importer-support-annual-10",
+          "siteCount": 10,
+          "amountMinor": 9900,
+          "purchasable": false
+        }
+      ]
+    }
   }
 ]
