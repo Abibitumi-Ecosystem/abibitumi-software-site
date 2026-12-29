@@ -16,4 +16,10 @@ check('raw external link denied',()=>assert.equal(releaseAction(catalogProduct({
 check('scheme-relative route denied',()=>assert.equal(releaseAction(catalogProduct({status:'paid',accessVerified:true,url:'//example.invalid/payment'})).url,null));
 check('javascript route denied',()=>assert.equal(releaseAction(catalogProduct({status:'paid',accessVerified:true,url:'javascript:alert(1)'})).url,null));
 check('explicit public GitHub source link allowed',()=>assert.equal(sourceLink({sourcePublic:true,repository:'https://github.com/owner/repo'}),'https://github.com/owner/repo'));
+check('normalized dot-segment network-path references denied',()=>{
+  for(const url of ['/a/..//evil.example','/a/%2e%2e//evil.example','/a/../..//evil.example/x','/a/..///evil.example/x']) {
+    assert.equal(releaseAction(catalogProduct({status:'paid',accessVerified:true,url})).url,null,url);
+  }
+});
+check('safe normalized route and query preserved',()=>assert.equal(releaseAction(catalogProduct({status:'paid',accessVerified:true,url:'/purchase/a/../example?plan=annual'})).url,'/purchase/example?plan=annual'));
 console.log(passes+' checks passed');
