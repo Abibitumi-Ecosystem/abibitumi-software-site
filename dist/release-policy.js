@@ -8,8 +8,10 @@
     if(typeof value!=='string'||!value.startsWith('/')||value.startsWith('//')||value.includes('\\'))return null;
     try{
       const url=new URL(value,'https://catalog.invalid');
+      // Dot segments can normalize a relative path into a network-path reference.
+      // Validate the returned href as well as the parsed URL's origin.
       return url.origin==='https://catalog.invalid'&&!url.username&&!url.password&&!url.hash
-        && url.pathname!=='/' ? url.pathname+url.search:null;
+        && url.pathname!=='/'&&!url.pathname.startsWith('//') ? url.pathname+url.search:null;
     }catch{return null;}
   }
   function releaseAction(product){
