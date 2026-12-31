@@ -30,5 +30,31 @@
         && url.pathname.split('/').filter(Boolean).length===2 ? url.href:null;
     } catch{return null;}
   }
-  return {releaseAction,sourceLink};
+  // Planned support pricing must stay preview-only and must describe the
+  // approved annual, manually renewed service, not a software purchase.
+  function plannedPricing(product){
+    if(!product||product.releaseStatus!=='stable')return null;
+    const p=product.pricing;
+    if(!p||p.status!=='planned'||p.currency!=='USD'||p.term!=='annual-manual'
+      ||p.serviceScope!=='official_updates_support'||typeof p.license!=='string'||!p.license.trim()
+      ||typeof p.notice!=='string'||!p.notice.trim()||!Array.isArray(p.plans)||!p.plans.length)return null;
+    const ids=new Set(),sites=new Set(),plans=[];
+    for(const plan of p.plans){
+      if(!plan||typeof plan.id!=='string'||!/^[-a-zA-Z0-9_]{1,128}$/.test(plan.id)
+        ||!Number.isSafeInteger(plan.siteCount)||plan.siteCount<1
+        ||!Number.isSafeInteger(plan.amountMinor)||plan.amountMinor<1
+        ||plan.purchasable!==false||ids.has(plan.id)||sites.has(plan.siteCount))return null;
+      ids.add(plan.id);sites.add(plan.siteCount);
+      plans.push({id:plan.id,siteCount:plan.siteCount,amountMinor:plan.amountMinor,purchasable:false});
+    }
+    plans.sort((a,b)=>a.siteCount-b.siteCount);
+    return {license:p.license,notice:p.notice,plans,minAmountMinor:plans.reduce((minimum,plan)=>Math.min(minimum,plan.amountMinor),plans[0].amountMinor)};
+  }
+  function formatUsdMinor(minor){
+    if(!Number.isSafeInteger(minor)||minor<1)return null;
+    const cents=BigInt(minor),whole=cents/100n,remainder=cents%100n;
+    const dollars=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(whole);
+    return remainder===0n?dollars:dollars+'.'+String(remainder).padStart(2,'0');
+  }
+  return {releaseAction,sourceLink,plannedPricing,formatUsdMinor};
 });
