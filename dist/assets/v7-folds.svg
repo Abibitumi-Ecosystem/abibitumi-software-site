@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="285" viewBox="0 0 1080 285">
+  <title>Abibitumi Conference and Abibifahodie Festival Reel flourishes</title>
+  <desc>Place the full 1080 by 1350 flyer at x 0 and y 285. The centre is transparent.</desc>
+  <defs>
+    <pattern id="lines" patternUnits="userSpaceOnUse" width="10" height="10">
+      <path d="M-1 1L1 -1 M0 10L10 0 M9 11L11 9" stroke="#e0e7e2" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <g id="upper-flourish">
+    <rect width="1080" height="285" fill="white"/>
+    <rect width="1080" height="190" fill="url(#lines)"/>
+    <path fill="white" d="M0 202V256L1080 121V70Z"/>
+    <path fill="#064A32" d="M0 0H1080V53L0 190Z"/>
+    <path fill="#111915" d="M0 0H765L665 68L0 213Z"/>
+    <path fill="#A20C1C" d="M0 0H560L417 100L0 193Z"/>
+    <path fill="#620713" d="M417 100L560 0L514 79Z"/>
+    <path fill="#870819" d="M0 189L460 88L405 117L0 209Z"/>
+    <path fill="#A20C1C" d="M0 228L365 145L317 166L0 239Z"/>
+  </g>
+
+</svg>

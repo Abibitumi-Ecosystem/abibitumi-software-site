@@ -6,11 +6,54 @@
     "date": "2026-09-14",
     "category": "CRM & Marketing",
     "summary": "A unified CRM and campaign platform with site profiles for Abibitumi, R2GH, and DOOR.",
-    "features": ["Shared CRM core", "Campaign automation", "Site profiles", "Parity dashboard", "REST API", "WordPress admin"],
-    "tags": ["CRM", "Campaigns", "Multi-site"],
+    "features": [
+      "Shared CRM core",
+      "Campaign automation",
+      "Site profiles",
+      "Parity dashboard",
+      "REST API",
+      "WordPress admin"
+    ],
+    "tags": [
+      "CRM",
+      "Campaigns",
+      "Multi-site"
+    ],
     "icon": "CRM",
-    "download": "https://github.com/Abibitumi-Ecosystem/abibitumi-crm-campaigns/releases/download/v0.14.0/abibitumi-crm-campaigns.zip",
-    "repository": "https://github.com/Abibitumi-Ecosystem/abibitumi-crm-campaigns"
+    "releaseStatus": "stable",
+    "delivery": {
+      "status": "pending",
+      "accessVerified": false
+    },
+    "sourcePublic": false,
+    "pricing": {
+      "status": "planned",
+      "currency": "USD",
+      "term": "annual-manual",
+      "serviceScope": "official_updates_support",
+      "license": "GPL-2.0-or-later",
+      "notice": "GPL software; annual plan covers official updates and support, not the right to use, modify or redistribute your received GPL copy. Email delivery and hosting billed separately.",
+      "plans": [
+        {
+          "id": "abibitumi-crm-campaigns-support-annual-1",
+          "siteCount": 1,
+          "amountMinor": 9900,
+          "purchasable": false
+        },
+        {
+          "id": "abibitumi-crm-campaigns-support-annual-3",
+          "siteCount": 3,
+          "amountMinor": 17900,
+          "purchasable": false
+        },
+        {
+          "id": "abibitumi-crm-campaigns-support-annual-10",
+          "siteCount": 10,
+          "amountMinor": 29900,
+          "purchasable": false
+        }
+      ]
+    }
   },
   {
     "name": "Abibitumi Support AI",
@@ -19,11 +62,52 @@
     "date": "2026-08-28",
     "category": "Support & Communication",
     "summary": "AI-assisted support tooling designed for accountable, efficient WordPress service workflows.",
-    "features": ["AI-assisted support", "WordPress integration", "Service workflows", "Stable packaged release"],
-    "tags": ["AI", "Support", "Operations"],
+    "features": [
+      "AI-assisted support",
+      "WordPress integration",
+      "Service workflows",
+      "Stable packaged release"
+    ],
+    "tags": [
+      "AI",
+      "Support",
+      "Operations"
+    ],
     "icon": "AI",
-    "download": "https://github.com/Abibitumi-Ecosystem/abibitumi-support-ai/releases/download/v0.6.0/abibitumi-support-ai-0.6.0.zip",
-    "repository": "https://github.com/Abibitumi-Ecosystem/abibitumi-support-ai"
+    "releaseStatus": "stable",
+    "delivery": {
+      "status": "pending",
+      "accessVerified": false
+    },
+    "sourcePublic": false,
+    "pricing": {
+      "status": "planned",
+      "currency": "USD",
+      "term": "annual-manual",
+      "serviceScope": "official_updates_support",
+      "license": "Proprietary metadata; customer terms under review",
+      "notice": "Annual update and support plan. Commercial distribution and customer terms are under review. AI provider API usage and hosting are not included.",
+      "plans": [
+        {
+          "id": "abibitumi-support-ai-support-annual-1",
+          "siteCount": 1,
+          "amountMinor": 4900,
+          "purchasable": false
+        },
+        {
+          "id": "abibitumi-support-ai-support-annual-3",
+          "siteCount": 3,
+          "amountMinor": 8900,
+          "purchasable": false
+        },
+        {
+          "id": "abibitumi-support-ai-support-annual-10",
+          "siteCount": 10,
+          "amountMinor": 14900,
+          "purchasable": false
+        }
+      ]
+    }
   },
   {
     "name": "Abibitumi Chat",
@@ -32,11 +116,52 @@
     "date": "2026-08-28",
     "category": "Support & Communication",
     "summary": "Native community messaging and chat capabilities packaged for the Abibitumi WordPress ecosystem.",
-    "features": ["Real-time chat", "Community messaging", "WordPress-native UI", "Stable packaged release"],
-    "tags": ["Chat", "Messaging", "Community"],
+    "features": [
+      "Real-time chat",
+      "Community messaging",
+      "WordPress-native UI",
+      "Stable packaged release"
+    ],
+    "tags": [
+      "Chat",
+      "Messaging",
+      "Community"
+    ],
     "icon": "CH",
-    "download": "https://github.com/Abibitumi-Ecosystem/abibitumi-chat/releases/download/v1.1.2/abibitumi-chat-1.1.2.zip",
-    "repository": "https://github.com/Abibitumi-Ecosystem/abibitumi-chat"
+    "releaseStatus": "stable",
+    "delivery": {
+      "status": "pending",
+      "accessVerified": false
+    },
+    "sourcePublic": false,
+    "pricing": {
+      "status": "planned",
+      "currency": "USD",
+      "term": "annual-manual",
+      "serviceScope": "official_updates_support",
+      "license": "GPL-2.0-or-later",
+      "notice": "Self-hosted GPL software with no mandatory monthly fee. Annual plan covers official updates and support only; AI provider costs and hosting are separate.",
+      "plans": [
+        {
+          "id": "abibitumi-chat-support-annual-1",
+          "siteCount": 1,
+          "amountMinor": 5900,
+          "purchasable": false
+        },
+        {
+          "id": "abibitumi-chat-support-annual-3",
+          "siteCount": 3,
+          "amountMinor": 10900,
+          "purchasable": false
+        },
+        {
+          "id": "abibitumi-chat-support-annual-10",
+          "siteCount": 10,
+          "amountMinor": 18900,
+          "purchasable": false
+        }
+      ]
+    }
   },
   {
     "name": "BuddyBoss Google Photos Importer",
@@ -45,10 +170,51 @@
     "date": "2026-08-25",
     "category": "Community Tools",
     "summary": "Bring Google Photos into BuddyBoss community experiences through a focused WordPress workflow.",
-    "features": ["Google Photos import", "BuddyBoss integration", "Media workflow", "Stable packaged release"],
-    "tags": ["BuddyBoss", "Google Photos", "Media"],
+    "features": [
+      "Google Photos import",
+      "BuddyBoss integration",
+      "Media workflow",
+      "Stable packaged release"
+    ],
+    "tags": [
+      "BuddyBoss",
+      "Google Photos",
+      "Media"
+    ],
     "icon": "GP",
-    "download": "https://github.com/Abibitumi-Ecosystem/buddyboss-google-photos-importer/releases/download/v1.3.0/buddyboss-google-photos-importer-1.3.0.zip",
-    "repository": "https://github.com/Abibitumi-Ecosystem/buddyboss-google-photos-importer"
+    "releaseStatus": "stable",
+    "delivery": {
+      "status": "pending",
+      "accessVerified": false
+    },
+    "sourcePublic": false,
+    "pricing": {
+      "status": "planned",
+      "currency": "USD",
+      "term": "annual-manual",
+      "serviceScope": "official_updates_support",
+      "license": "GPLv2 or later (packaged readme; release notice audit pending)",
+      "notice": "Annual update and support plan for the importer. Google credentials and compatible BuddyBoss installation are required; neither is included. Received GPL copy remains usable.",
+      "plans": [
+        {
+          "id": "buddyboss-google-photos-importer-support-annual-1",
+          "siteCount": 1,
+          "amountMinor": 2900,
+          "purchasable": false
+        },
+        {
+          "id": "buddyboss-google-photos-importer-support-annual-3",
+          "siteCount": 3,
+          "amountMinor": 5900,
+          "purchasable": false
+        },
+        {
+          "id": "buddyboss-google-photos-importer-support-annual-10",
+          "siteCount": 10,
+          "amountMinor": 9900,
+          "purchasable": false
+        }
+      ]
+    }
   }
 ]
