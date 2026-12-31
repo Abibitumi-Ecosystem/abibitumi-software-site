@@ -37,6 +37,8 @@ check('existing 12 approved whole-dollar prices and all preview actions remain u
     assert.equal(policy.releaseAction(product).url,null);
   }
 });
+
+check('selected-plan inquiry opens only the official support mailbox with native plan identity, not payment',()=>{call('previewPlan',p,'ten');const href=element('selectedPlanInquiry').href;assert(href.startsWith('mailto:support@abibitumi.com?'));assert(decodeURIComponent(href).includes('Plan: ten'));assert(decodeURIComponent(href).includes('Supported sites: 10'));assert(!href.includes('checkout'));});
 const cases=[
   ['non-annual term',p=>p.pricing.term='monthly-auto'],
   ['wrong paid service scope',p=>p.pricing.serviceScope='software_license'],
